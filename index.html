@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup Prediction League</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand-icon">⚽</span>
+        <div>
+          <strong>World Cup</strong>
+          <small>Goal Prediction League</small>
+        </div>
+      </div>
+      <button class="ghost-btn" id="installHintBtn" type="button">GitHub Pages Ready</button>
+    </nav>
+
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">No login • simple predictions • live points</p>
+        <h1>Predict scores, track winners, crown the champion.</h1>
+        <p class="hero-copy">
+          Add your name, choose the match, submit your score. Names are counted together even if the
+          capital letters are different.
+        </p>
+        <div class="hero-actions">
+          <a href="#matches" class="primary-btn">Predict next match</a>
+          <a href="#leaderboard" class="secondary-btn">See leaderboard</a>
+        </div>
+      </div>
+      <div class="score-rule-card" aria-label="Scoring rules">
+        <span class="card-label">Scoring rule</span>
+        <div class="rule-row"><strong>Exact score</strong><span>+1 point</span></div>
+        <div class="rule-row"><strong>One side correct</strong><span>+0.5 point</span></div>
+        <div class="rule-example">Example: actual 3-0 → 3-1 = 0.5, 2-0 = 0.5, 3-0 = 1</div>
+      </div>
+    </section>
+  </header>
+
+  <main class="container">
+    <section class="quick-stats" id="quickStats"></section>
+
+    <section class="panel" id="leaderboard">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">League table</p>
+          <h2>Leaderboard</h2>
+        </div>
+        <button class="ghost-btn" id="exportBtn" type="button">Export data</button>
+      </div>
+      <div class="leaderboard-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Points</th>
+              <th>Exact</th>
+              <th>Half</th>
+              <th>Predictions</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="matches">
+      <div class="section-head match-head">
+        <div>
+          <p class="eyebrow">Fixtures</p>
+          <h2>Matches & Predictions</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Match filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="upcoming" type="button">Upcoming</button>
+          <button class="chip" data-filter="completed" type="button">Completed</button>
+        </div>
+      </div>
+      <div id="matchList" class="match-list"></div>
+    </section>
+
+    <section class="panel tools-panel" id="tools">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Organizer tools</p>
+          <h2>Update results / move data</h2>
+        </div>
+      </div>
+      <div class="tools-grid">
+        <form id="resultForm" class="tool-card">
+          <h3>Set match result</h3>
+          <p>This updates results on this browser. For a public GitHub Pages site, edit the match data in code or use a backend later.</p>
+          <label>
+            Match
+            <select id="resultMatch"></select>
+          </label>
+          <div class="score-inputs">
+            <label>Home goals <input id="resultHome" type="number" min="0" max="99" required /></label>
+            <label>Away goals <input id="resultAway" type="number" min="0" max="99" required /></label>
+          </div>
+          <button class="primary-btn full" type="submit">Save result</button>
+        </form>
+
+        <form id="importForm" class="tool-card">
+          <h3>Import / reset</h3>
+          <p>Use exported JSON to copy predictions to another device, or reset your browser data.</p>
+          <label>
+            Paste exported JSON
+            <textarea id="importText" rows="5" placeholder='{"predictions":[],"results":{}}'></textarea>
+          </label>
+          <div class="tool-actions">
+            <button class="secondary-btn" type="submit">Import</button>
+            <button class="danger-btn" id="resetBtn" type="button">Reset local data</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="matchTemplate">
+    <article class="match-card">
+      <div class="match-main">
+        <div class="date-pill"></div>
+        <div class="teams">
+          <span class="home-team"></span>
+          <strong class="versus">vs</strong>
+          <span class="away-team"></span>
+        </div>
+        <div class="result-box"></div>
+      </div>
+      <div class="match-meta"></div>
+      <div class="card-grid">
+        <form class="prediction-form">
+          <h3>Add / update prediction</h3>
+          <label>Your name <input class="name-input" type="text" placeholder="e.g. Mahir" required /></label>
+          <div class="score-inputs">
+            <label>Home <input class="home-input" type="number" min="0" max="99" required /></label>
+            <label>Away <input class="away-input" type="number" min="0" max="99" required /></label>
+          </div>
+          <button class="primary-btn full" type="submit">Save prediction</button>
+        </form>
+        <div class="prediction-list-wrap">
+          <h3>Predictions</h3>
+          <div class="prediction-list"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0ec49db0e903e7d',t:'MTc4MTk3NDM5NA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
